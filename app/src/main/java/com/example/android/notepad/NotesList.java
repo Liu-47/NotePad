@@ -901,6 +901,17 @@ public class NotesList extends ListActivity {
         // 空提示出现时，把列表隐藏，避免分割线透出来
         getListView().setVisibility(count == 0 ? View.INVISIBLE : View.VISIBLE);
 
+        /*
+         * 空状态分两种，提示文案不能混用：
+         *   1) 库里真的没笔记      -> 引导用户去新建
+         *   2) 有笔记但筛选后为空  -> 提示换个关键字或分类
+         * 之前两种情况都显示“暂无笔记/新建一条”，搜索无结果时会误导用户。
+         */
+        boolean filtering = !TextUtils.isEmpty(mQuery) || mCategoryFilter >= 0;
+        mEmptyView.setText(filtering
+                ? "没有找到匹配的笔记\n试试其他关键字或分类"
+                : "暂无笔记\n点击右上角按钮新建一条");
+
         if (TextUtils.isEmpty(mQuery) && mCategoryFilter < 0) {
             mStatusBar.setText("共 " + count + " 条笔记 · 排序：" + currentSortLabel());
         } else if (count == 0) {

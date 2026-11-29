@@ -8,9 +8,6 @@ android {
         applicationId "com.example.android.notepad"
         minSdkVersion 23
         targetSdkVersion 37
-
-        testApplicationId "com.example.android.notepad.tests"
-        testInstrumentationRunner "android.test.InstrumentationTestRunner"
     }
 
     buildTypes {

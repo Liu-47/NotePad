@@ -148,7 +148,6 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
-            android:text="暂无笔记\n点击右上角按钮新建一条"
             android:textSize="14sp"
             android:visibility="gone" />
     </FrameLayout>
